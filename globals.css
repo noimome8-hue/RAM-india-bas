@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lime: #b6f22a;
+  --color-ink: #050604;
+  --color-coal: #101210;
+  --font-sans: "Inter Tight Variable", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+html { background: var(--color-ink); scroll-behavior: smooth; }
+body { color: #eef3e6; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+button, a, input { outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-lime); }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+
+.lime-stage {
+  background:
+    radial-gradient(60% 55% at 70% 38%, #e4ff72 0%, transparent 70%),
+    radial-gradient(90% 80% at 0% 100%, #3c5a00 0%, transparent 65%),
+    linear-gradient(160deg, #c6ff2e 0%, #94d40a 55%, #4c7000 100%);
+}
+/* Fill is painted over the stroke, which hides the overlapping shapes inside letters. */
+.outline-text { color: #bdf52c; -webkit-text-stroke: 4px var(--color-ink); paint-order: stroke fill; letter-spacing: 0; }
+.card-glow {
+  border: 1px solid rgb(182 242 42 / .28);
+  background: linear-gradient(170deg, #171b12, #0b0d0a 60%);
+  transition: border-color .25s, box-shadow .25s;
+}
+.card-glow:hover, .card-glow:focus-within { border-color: var(--color-lime); box-shadow: 0 0 34px -8px rgb(182 242 42 / .55); }
+.tape { animation: tape 28s linear infinite; }
+@keyframes tape { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .tape { animation: none; } html { scroll-behavior: auto; } }
